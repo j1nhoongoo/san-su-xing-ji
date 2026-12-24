@@ -1,0 +1,314 @@
+/* ==================================================================
+   关于本项目 · 与首页、地图页统一的宋韵纸面
+   ================================================================== */
+
+.page--about {
+  position: relative;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(96% 56% at 50% -12%, #f9f5ea 0%, rgba(249, 245, 234, 0) 62%),
+    linear-gradient(180deg, rgba(243, 235, 221, 0) 70%, rgba(230, 219, 198, 0.32) 100%),
+    var(--paper-grain);
+  background-size: auto, auto, 220px 220px;
+}
+
+/* 宣纸纤维叠层：与首页同一份纸纹素材，保持全站纸质统一 */
+.page--about::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/art/common/paper-texture.jpg');
+  background-size: 460px 460px;
+  mix-blend-mode: multiply;
+  opacity: 0.26;
+  pointer-events: none;
+}
+
+.page--about > * {
+  position: relative;
+  z-index: 1;
+}
+
+.about {
+  max-width: 1040px;
+  padding: 0 56px 80px;
+}
+
+.about__hero {
+  position: relative;
+  padding: 60px 0 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.about__hero::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: -1px;
+  width: 96px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(167, 71, 53, 0.55), rgba(167, 71, 53, 0));
+}
+
+.about__eyebrow {
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.44em;
+  color: var(--ink-3);
+}
+
+.about__eyebrow::before {
+  width: 34px;
+  background: var(--cinnabar);
+  opacity: 0.65;
+}
+
+.about__title {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+}
+
+.about__title::after {
+  content: '蘇';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 1px;
+  background: var(--cinnabar);
+  color: #f7f1e2;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-indent: 0;
+  box-shadow: inset 0 0 0 2px rgba(247, 241, 226, 0.3);
+  transform: none;
+  opacity: 0.92;
+}
+
+.about__lead {
+  max-width: 720px;
+  font-size: 14px;
+  line-height: 2.1;
+  color: var(--ink-2);
+}
+
+.about__toc {
+  top: 0;
+  padding: 15px 0;
+  background-color: var(--paper);
+  background-image: var(--paper-grain);
+  background-size: 220px 220px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.about__toc a {
+  border-radius: 1px;
+  border-color: var(--line);
+  font-family: var(--font-serif);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--ink-3);
+}
+
+.about__toc a:hover {
+  border-color: var(--line-strong);
+  background: rgba(200, 185, 157, 0.16);
+  color: var(--ink);
+}
+
+.about__toc a.is-active {
+  border-color: rgba(167, 71, 53, 0.42);
+  background: rgba(167, 71, 53, 0.045);
+  color: var(--cinnabar);
+}
+
+.about__section h2 {
+  border-bottom-color: var(--line);
+  font-size: 22px;
+  letter-spacing: 0.18em;
+}
+
+.about__prose p {
+  font-size: 13.5px;
+  line-height: 2.1;
+  color: var(--ink-2);
+}
+
+.about__note {
+  border-left-color: var(--line-strong);
+  background: rgba(200, 185, 157, 0.1);
+  color: var(--ink-3);
+}
+
+.about__list li::before {
+  width: 5px;
+  height: 5px;
+  border-radius: 0;
+  background: var(--cinnabar);
+  opacity: 0.5;
+  transform: none;
+}
+
+.about__people {
+  gap: 18px;
+}
+
+/* 人物卡：古籍档案式双线框，不用圆角白卡 */
+.about__person {
+  position: relative;
+  padding: 20px 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background:
+    linear-gradient(180deg, rgba(248, 243, 232, 0.5), rgba(237, 228, 210, 0.3)),
+    var(--paper-grain);
+  background-size: auto, 220px 220px;
+  box-shadow: inset 0 0 0 3px rgba(243, 235, 221, 0.7);
+}
+
+.about__person::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  top: 6px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(150, 128, 94, 0.24), rgba(150, 128, 94, 0));
+}
+
+.about__person-name {
+  font-size: 22px;
+}
+
+.about__person-era {
+  font-family: var(--font-serif);
+  font-size: 10.5px;
+  letter-spacing: 0.16em;
+}
+
+.about__person-tagline {
+  color: var(--ink-2);
+}
+
+.about__person-intro {
+  color: var(--ink-3);
+}
+
+.about__source-group h3 {
+  font-size: 16px;
+  letter-spacing: 0.16em;
+}
+
+.about__source-list {
+  border-top-color: var(--line);
+}
+
+.about__source {
+  border-bottom-color: var(--line-soft);
+}
+
+.about__source-name {
+  font-size: 14.5px;
+  letter-spacing: 0.08em;
+}
+
+.about__source-meta dt {
+  font-family: var(--font-serif);
+  letter-spacing: 0.12em;
+}
+
+.about__source-meta dd a {
+  color: var(--cinnabar);
+  border-bottom-color: rgba(167, 71, 53, 0.3);
+}
+
+.about__source-meta dd a:hover {
+  color: var(--cinnabar-bright);
+  border-bottom-color: var(--cinnabar);
+}
+
+/* 状态徽记：低饱和印章 */
+.badge {
+  border-radius: 1px;
+  border-color: rgba(143, 163, 163, 0.5);
+  font-family: var(--font-serif);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #56696a;
+}
+
+.badge--pending {
+  border-color: rgba(167, 71, 53, 0.42);
+  background: rgba(167, 71, 53, 0.035);
+  color: var(--cinnabar);
+  box-shadow: inset 0 0 0 2px rgba(167, 71, 53, 0.06);
+}
+
+.about__contact {
+  border-color: var(--line);
+  background: rgba(248, 243, 232, 0.32);
+}
+
+.about__contact dt {
+  font-family: var(--font-serif);
+}
+
+.about__placeholder {
+  color: var(--ink-4);
+  border-bottom-color: var(--ink-4);
+}
+
+.about__credits li {
+  border-bottom-color: var(--line-soft);
+}
+
+.about__credits span {
+  font-family: var(--font-serif);
+}
+
+.about__foot {
+  border-top-color: var(--line);
+  font-family: var(--font-serif);
+}
+
+.about__foot a:hover {
+  color: var(--cinnabar);
+  border-bottom-color: var(--cinnabar);
+}
+
+@media (max-width: 1020px) {
+  .about {
+    padding: 0 36px 70px;
+  }
+}
+
+@media (max-width: 860px) {
+  .about {
+    padding: 0 24px 56px;
+  }
+
+  .about__title {
+    font-size: 34px;
+    gap: 13px;
+  }
+
+  .about__title::after {
+    width: 24px;
+    height: 24px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__title {
+    font-size: 30px;
+  }
+}

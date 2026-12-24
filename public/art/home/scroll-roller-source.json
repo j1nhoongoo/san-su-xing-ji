@@ -1,0 +1,9 @@
+{
+  "file": "scroll-roller-v1.png",
+  "original": "scroll-roller-v1-source.png",
+  "author": "本项目",
+  "method": "AI 图像生成（Codex 内置 image_gen），透明背景，裁切留白后使用；右轴由 CSS 水平镜像",
+  "reference": "结构参考：哔哩哔哩 BV1UYyvzkENp「卷轴展开动态PPT开场」（仅参考结构与节奏，未使用其画面素材）",
+  "usage": "首页卷轴左右立轴",
+  "note": "示意性装饰素材，不是文物照片"
+}

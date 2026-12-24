@@ -1,0 +1,94 @@
+/* ==================================================================
+   首页卷轴：图片立轴（最后加载）
+   立轴图 scroll-roller-v1.png（144×1760，本项目 AI 生成）：
+   纸卷占图高 7.2%–93.4%，上下为车削轴头。右轴镜像。
+   展开时立轴只随纸幅横向移动，不旋转、不缩放。
+   ================================================================== */
+
+.scroll-entrance__frame .scroll-entrance__rod,
+.home__canvas .scroll-entrance__frame .scroll-entrance__rod {
+  position: relative;
+  z-index: 3;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.scroll-entrance__frame .scroll-entrance__rod::before {
+  content: none;
+}
+
+/* 图片按卷轴高度等比铺开，比布局宽度略宽，纸边藏进纸卷下面 */
+.scroll-entrance__roller {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 3px 5px rgba(74, 58, 36, .16));
+  pointer-events: none;
+  user-select: none;
+}
+
+.scroll-entrance__rod--right .scroll-entrance__roller {
+  transform: translateX(-50%) scaleX(-1);
+}
+
+/* 纸幅高度与纸卷对齐，上下让出轴头 */
+.scroll-entrance__frame .scroll-entrance__sheet,
+.home__canvas .scroll-entrance__frame .scroll-entrance__sheet {
+  align-self: center;
+  height: 86%;
+  border-top: 0;
+  border-bottom: 0;
+  background: #e2d4b6;
+  box-shadow: 0 8px 20px rgba(74, 58, 36, .1);
+}
+
+/* 裱边：浅米色素绫，去掉锦纹 */
+.scroll-entrance__frame .scroll-entrance__mount {
+  background: linear-gradient(180deg, #e0d1b1, #e6d8bc 50%, #ddcdab);
+}
+
+.scroll-entrance__frame .scroll-entrance__mount::before {
+  content: none;
+}
+
+.scroll-entrance__frame .scroll-entrance__mount::after {
+  inset: 3px;
+  border-color: rgba(150, 124, 84, .22);
+}
+
+/* 卷心宣纸：与背景同一色温，略深 */
+.scroll-entrance__frame .scroll-entrance__paper {
+  inset-block: 5.5%;
+  inset-inline: 4.5%;
+  background:
+    linear-gradient(180deg, rgba(170, 146, 104, .1), transparent 10%, transparent 90%, rgba(170, 146, 104, .12)),
+    linear-gradient(90deg, #ebe0c8, #efe6d0 50%, #e9ddc3);
+  box-shadow:
+    0 0 0 1px rgba(150, 124, 84, .22),
+    inset 0 0 16px rgba(160, 136, 96, .1);
+}
+
+/* 投影：淡，贴着下轴头 */
+.scroll-entrance__frame::after,
+.home__canvas .scroll-entrance__frame::after {
+  bottom: -2%;
+  width: calc(90% + (var(--scroll-open-width) - var(--scroll-closed-width)) * var(--scroll-progress));
+  opacity: calc(1 - .52 * var(--scroll-progress));
+  height: 4%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(74, 60, 40, .18), rgba(74, 60, 40, 0));
+}
+
+.scroll-entrance__sheet::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #68482740, transparent 16px, transparent calc(100% - 16px), #68482740);
+  opacity: calc(.95 - .55 * var(--scroll-progress));
+}

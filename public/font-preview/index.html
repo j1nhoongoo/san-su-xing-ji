@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>三苏行迹 · 标题字体候选对比</title>
+<style>
+  @font-face { font-family: 'Qiuhong'; src: url('./qiuhong.woff2') format('woff2'); font-display: block; }
+  @font-face { font-family: 'MaShanZheng'; src: url('./mashanzheng.woff2') format('woff2'); font-display: block; }
+  @font-face { font-family: 'ZhiMangXing'; src: url('./zhimangxing.woff2') format('woff2'); font-display: block; }
+  @font-face { font-family: 'LongCang'; src: url('./longcang.woff2') format('woff2'); font-display: block; }
+  @font-face { font-family: 'LiuJianMaoCao'; src: url('./liujianmaocao.woff2') format('woff2'); font-display: block; }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #f3ebdd;
+    font-family: 'Songti SC', serif;
+    color: #332f29;
+    padding: 44px 56px;
+  }
+  h1 { font-size: 18px; font-weight: 600; letter-spacing: 0.2em; margin-bottom: 6px; }
+  .note { font-size: 12px; color: #7a6f5d; margin-bottom: 30px; }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(120,100,72,.25);
+  }
+  .meta { width: 240px; flex: none; }
+  .meta b { display: block; font-size: 15px; margin-bottom: 5px; }
+  .meta span { font-size: 11.5px; color: #7a6f5d; line-height: 1.7; display: block; }
+  .sample { font-size: 72px; line-height: 1.25; letter-spacing: 0.1em; color: #2a251d; }
+  .f1 .sample { font-family: 'Qiuhong'; }
+  .f2 .sample { font-family: 'MaShanZheng'; }
+  .f3 .sample { font-family: 'ZhiMangXing'; }
+  .f4 .sample { font-family: 'LongCang'; }
+  .f5 .sample { font-family: 'LiuJianMaoCao'; }
+  .current { display: block; width: fit-content; margin: 5px 0 0; padding: 3px 8px 2px; font-size: 11px; font-weight: 400; line-height: 1.2; background: #a74735; color: #f7f1e2; border-radius: 1px; font-family: 'Songti SC', serif; letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+  <h1>「三苏行迹」标题字体候选</h1>
+  <p class="note">以下为同一组字在不同字体下的实际渲染效果，背景与网站宣纸色一致</p>
+
+  <div class="row f1">
+    <div class="meta"><b>① 演示秋鸿楷<span class="current">首页现用</span></b><span>SIL OFL 1.1 · 已本地化<br>取法赵孟頫，端秀温润，书卷气足</span></div>
+    <div class="sample">三苏行迹</div>
+  </div>
+  <div class="row f2">
+    <div class="meta"><b>② 马善政毛笔楷书<span class="current">导航现用</span></b><span>SIL OFL 1.1 · 已本地化<br>笔画粗壮有飞白，气势强，略显犷放</span></div>
+    <div class="sample">三苏行迹</div>
+  </div>
+  <div class="row f3">
+    <div class="meta"><b>③ 钟齐志莽行书</b><span>SIL OFL 1.1 · Google Fonts<br>行书连笔，潇洒流畅，偏现代手写感</span></div>
+    <div class="sample">三苏行迹</div>
+  </div>
+  <div class="row f4">
+    <div class="meta"><b>④ 龙藏体</b><span>SIL OFL 1.1 · Google Fonts<br>笔画修长清瘦，有金石意趣</span></div>
+    <div class="sample">三苏行迹</div>
+  </div>
+  <div class="row f5">
+    <div class="meta"><b>⑤ 刘建毛草</b><span>SIL OFL 1.1 · Google Fonts<br>狂草一路，气势奔放但辨识度低</span></div>
+    <div class="sample">三苏行迹</div>
+  </div>
+</body>
+</html>

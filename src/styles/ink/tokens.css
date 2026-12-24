@@ -1,0 +1,264 @@
+/* ==================================================================
+   宋韵水墨 · 统一视觉变量与公共质感
+   在 global.css 之后加载，仅覆盖视觉，不改动布局逻辑与交互
+   ================================================================== */
+
+:root {
+  /* 宣纸 */
+  --paper: #f3ebdd;
+  --paper-light: #f8f3e8;
+  --paper-2: #ede4d2;
+  --paper-3: #e6dbc6;
+  --paper-deep: #dcd0b9;
+
+  /* 墨色与次级文字 */
+  --ink: #332f29;
+  --ink-2: #544d42;
+  --ink-3: #766c5c;
+  --ink-4: #9c9384;
+
+  /* 界栏 */
+  --line: rgba(150, 128, 94, 0.34);
+  --line-soft: rgba(150, 128, 94, 0.16);
+  --line-strong: #c8b99d;
+
+  /* 山水与设色 */
+  --mountain: #a8a394;
+  --celadon: #8d9d91;
+  --river: #9baead;
+  --blue-grey: #8fa3a3;
+  --water: #e2e6df;
+  --water-line: #b4beb7;
+
+  /* 朱砂 */
+  --cinnabar: #a74735;
+  --cinnabar-bright: #bc5a45;
+
+  /* 底图瓦片实测底色：不可改，否则与中研院瓦片产生色差硬边 */
+  --paper-warm: #faebc8;
+
+  --avatar-ink: rgba(48, 43, 35, 0.5);
+
+  /* 书法标题（马善政毛笔楷书，SIL OFL 1.1）→ 文楷（SIL OFL 1.1）→ 思源宋体（SIL OFL 1.1）→ 系统宋体 */
+  --font-calligraphy: 'Ma Shan Zheng', 'Xingkai SC', 'Kaiti SC', 'Songti SC', serif;
+  --font-kai: 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'Songti SC', serif;
+  --font-song: 'Noto Serif SC', 'Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', serif;
+  --font-serif: var(--font-song);
+  --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+
+  /* 三栏：人物档案略加宽，地图仍占主体 */
+  --rail-w: 236px;
+  --panel-w: 304px;
+
+  /* 细微纸纹：feTurbulence 生成的轻量 SVG，不使用大图 */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='.11'/%3E%3C/svg%3E");
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  background-color: var(--paper);
+  background-image: var(--paper-grain);
+  background-size: 220px 220px;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+/* 纸面：底纹极轻，不影响正文阅读 ---------------------------------- */
+
+.app,
+.page {
+  background-color: var(--paper);
+  background-image: var(--paper-grain);
+  background-size: 220px 220px;
+}
+
+::selection {
+  background: rgba(167, 71, 53, 0.16);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(118, 108, 92, 0.26);
+}
+
+:focus-visible {
+  outline: 1px solid var(--cinnabar);
+  outline-offset: 3px;
+}
+
+/* 顶部导航：更接近展签题头 ---------------------------------------- */
+
+.topbar__seal {
+  width: 28px;
+  height: 28px;
+  background: var(--cinnabar);
+  box-shadow:
+    inset 0 0 0 2px rgba(248, 243, 232, 0.34),
+    0 1px 0 rgba(51, 47, 41, 0.12);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+
+.topbar__name {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+}
+
+.topbar__sub {
+  color: var(--ink-3);
+  letter-spacing: 0.24em;
+}
+
+.topbar__link {
+  font-family: var(--font-serif);
+  font-size: 13px;
+  letter-spacing: 0.16em;
+}
+
+.topbar__more-list {
+  background: var(--paper-light);
+  border-color: var(--line-strong);
+  box-shadow: 0 18px 34px rgba(51, 47, 41, 0.09);
+}
+
+/* 按钮：细界栏 + 浅纸底，不用现代实心色块 ------------------------- */
+
+.btn {
+  border: 1px solid var(--line-strong);
+  border-radius: 1px;
+  background: rgba(248, 243, 232, 0.5);
+  box-shadow: inset 0 0 0 3px rgba(243, 235, 221, 0.72);
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 13.5px;
+  letter-spacing: 0.16em;
+  transition: color 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.btn--cinnabar {
+  border-color: rgba(150, 128, 94, 0.62);
+  background: rgba(248, 243, 232, 0.58);
+  color: var(--ink);
+}
+
+.btn--cinnabar:hover:not(:disabled) {
+  border-color: var(--cinnabar);
+  background: rgba(167, 71, 53, 0.05);
+  color: var(--cinnabar);
+}
+
+.btn-ghost {
+  border-radius: 1px;
+  border-color: var(--line);
+  font-family: var(--font-serif);
+  letter-spacing: 0.1em;
+}
+
+.btn-ghost:hover {
+  border-color: var(--line-strong);
+  background: rgba(200, 185, 157, 0.14);
+}
+
+/* 核验状态：低饱和印章式标签 -------------------------------------- */
+
+.chip--status {
+  border-radius: 1px;
+  padding: 2px 8px;
+  letter-spacing: 0.14em;
+  background: rgba(248, 243, 232, 0.45);
+}
+
+.chip--needs-verification {
+  border-color: rgba(167, 71, 53, 0.42);
+  color: var(--cinnabar);
+  box-shadow: inset 0 0 0 2px rgba(167, 71, 53, 0.05);
+}
+
+.chip--verified {
+  border-color: rgba(95, 122, 107, 0.45);
+  color: #4d6a58;
+  box-shadow: inset 0 0 0 2px rgba(95, 122, 107, 0.05);
+}
+
+.chip--placeholder {
+  border-color: var(--line);
+  color: var(--ink-4);
+}
+
+.chip {
+  border-radius: 1px;
+}
+
+.chip--soft {
+  background: rgba(200, 185, 157, 0.13);
+}
+
+/* 展签式小节标题：以朱砂方点起首 ---------------------------------- */
+
+.panel__section-title {
+  color: var(--ink-3);
+  letter-spacing: 0.22em;
+}
+
+.panel__section-title::before {
+  width: 6px;
+  height: 6px;
+  background: var(--cinnabar);
+  opacity: 0.62;
+  transform: none;
+}
+
+/* 纸面渐显与面板浮现 --------------------------------------------- */
+
+@keyframes inkFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes panelRise {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page--home .home__copy,
+.page--home .home__stage,
+.page--about .about__hero {
+  animation: inkFadeIn 0.6s ease;
+}
+
+/* 尊重系统「减少动态效果」 ---------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .page--home .home__copy,
+  .page--home .home__stage,
+  .page--about .about__hero,
+  .panel {
+    animation: none !important;
+  }
+
+  .btn,
+  .btn-ghost,
+  .topbar__link::after,
+  .filter__item,
+  .person-row,
+  .overview-list__item {
+    transition: none;
+  }
+}

@@ -1,0 +1,58 @@
+.scroll-open {position:absolute;inset:0;z-index:30;pointer-events:auto;cursor:pointer;background:transparent;border:0}
+.home-skip {position:fixed;z-index:100;bottom:8%;right:5%;background:var(--paper-light);color:var(--ink);font:14px var(--font-song);padding:10px 16px;border:1px solid var(--line-strong)}
+.map-reading-tools {position:absolute;z-index:2;left:12px;top:12px;display:flex;gap:6px}
+.map-browser .map-reading-tools .map-inscription {position:static}
+.map-browser .work>summary,.map-browser .event>summary {display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 6px;align-items:baseline;text-align:left}
+.map-browser .work>summary>:not(.work__caret),.map-browser .event>summary>span {grid-column:2;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.map-browser .work>summary .work__title,.map-browser .event>summary .event__title {font-size:15px;line-height:1.65;color:var(--ink);font-weight:600}
+.map-browser .work>summary .work__date,.map-browser .event>summary .event__date {font-size:12px;line-height:1.7;color:var(--ink-3)}
+.map-browser .event>summary::before {content:'▸';margin:0}
+.map-browser .event[open]>summary::before {content:'▾'}
+.map-browser .work[open]>summary .work__abstract {display:none}
+.map-browser .work>summary .work__abstract {font-size:14px;font-family:var(--font-kai);margin:4px 0}
+.place-finder>div {display:flex;flex-direction:column;height:min(550px,82dvh)}
+.place-finder form {padding:12px 18px 8px}
+.place-finder input {width:100%;padding:9px 10px;background:#fffcf5;border:1px solid var(--line-strong);font:16px var(--font-song);color:var(--ink)}
+.place-finder p {font:13px/1.6 var(--font-song);color:var(--ink-2);margin:8px 0 0}
+.finder-list {overflow:auto;overscroll-behavior:contain;padding:0 18px 12px}
+.finder-list button {display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;min-height:46px;border-top:1px solid var(--line);padding:8px 4px;font-size:16px}
+.finder-list small {font-size:13px;color:var(--ink-2)}
+.finder-list button:hover,.finder-list button:focus-visible {background:#ac71331a}
+.finder-list button:focus-visible {outline-offset:-2px}
+@media(max-width:550px),(max-height:460px){
+  .map-reading-tools {top:7px;left:7px;gap:4px}
+  .map-browser .map-reading-tools .map-inscription__note {display:none}
+  .map-browser .map-reading-tools .map-inscription {padding:5px 9px}
+}
+
+.map-browser .map-reading-tools .map-inscription {max-width:none;white-space:nowrap}
+@media (max-width:1100px) {
+  .map-browser .app__main {--map-detail-top:8px}
+  .map-browser .topbar {padding:6px 12px;min-height:52px;gap:8px}
+  .map-browser .topbar__sub {display:none}
+  .map-browser .topbar .map-toolbar {padding:0;background:none;border:0;z-index:auto;margin-left:auto}
+  .map-browser .map-toolbar .map-toolbar__group button {padding:6px 11px;min-height:36px;white-space:nowrap}
+  .map-browser .topbar__nav {margin-left:16px}
+  .map-browser .topbar__drawer {max-height:calc(100dvh - 56px);overflow:auto}
+}
+@media (max-width:460px) {
+  .map-browser .topbar {padding-inline:8px;gap:5px}
+  .map-browser .topbar__brand {gap:6px}
+  .map-browser .topbar__name {width:clamp(85px,26vw,119px);height:26px;background-size:contain}
+  .map-browser .topbar__seal {width:21px;height:24px}
+  .map-browser .map-toolbar .map-toolbar__group button {padding:6px;letter-spacing:0;font-size:12px}
+  .map-browser .topbar__menu-btn {margin-left:0;flex-shrink:0}
+  .map-browser .topbar__titles {min-width:0}
+}
+@media (max-width:1100px) and (max-height:660px) {
+  .map-browser.app--filters-open .app__rail,.map-browser.app--details-open .app__details {
+    position:fixed;inset:8px 8px 8px auto;width:min(390px,calc(100% - 16px));height:auto;max-height:none;z-index:65;background-color:var(--paper-light)
+  }
+  .map-browser:is(.app--filters-open,.app--details-open) .map-drawer-backdrop {position:fixed;inset:0;z-index:60}
+}
+
+.about__toc {flex-wrap:nowrap;align-items:center;gap:10px}
+.about__toc .about__map-link {flex:none;color:var(--cinnabar);white-space:nowrap;background:var(--paper-light)}
+.about__sections {display:flex;gap:6px;min-width:0;overflow-x:auto;scrollbar-width:thin}
+.about__sections a {flex:none;white-space:nowrap}
+@media(max-width:600px){.about__toc {padding:10px 0}.about__sections {scrollbar-width:none}}

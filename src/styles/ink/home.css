@@ -1,0 +1,756 @@
+/* ==================================================================
+   首页 · 浅绛水墨长卷
+   山势居右，题识居左；所有水墨均在 .home__bg 内，
+   pointer-events:none，不遮挡导航与按钮
+   ================================================================== */
+
+.page--home {
+  background-color: var(--paper);
+  overflow-x: clip;
+  background-image:
+    radial-gradient(92% 74% at 10% -8%, #f9f5ea 0%, rgba(249, 245, 234, 0) 60%),
+    radial-gradient(120% 92% at 102% 108%, #e3d9c5 0%, rgba(227, 217, 197, 0) 64%),
+    var(--paper-grain);
+  background-size: auto, auto, 220px 220px;
+}
+
+/* 背景山水：原创浅绛山水素材整幅铺开，山势居右、左侧留白给标题 */
+.home__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* 向地图页浅米纸色靠拢，保留山石与渔船的明暗细节。 */
+  filter: contrast(1.06) saturate(0.82) brightness(1.02);
+  pointer-events: none;
+  animation: landscapeBreath 1.4s ease-out;
+}
+
+/* 宣纸质感：细颗粒纤维 + 大尺度明灭云斑双层 multiply，叠在山水之上 */
+.home__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url('/art/common/paper-texture-heavy.jpg'), url('/art/common/paper-texture-heavy.jpg');
+  background-size: 430px 430px, 1560px 1560px;
+  background-position: 0 0, 37% 62%;
+  mix-blend-mode: multiply;
+  opacity: 0.36;
+  filter: saturate(0.65);
+  pointer-events: none;
+}
+
+@keyframes landscapeBreath {
+  from {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* 左侧压一层纸色保证标题可读，四角收一点旧纸暗角 */
+.home__shade {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(243, 235, 221, 0.5) 0%, rgba(243, 235, 221, 0.24) 32%, rgba(243, 235, 221, 0) 55%),
+    linear-gradient(0deg, rgba(243, 235, 221, 0.26) 0%, rgba(243, 235, 221, 0) 14%),
+    radial-gradient(118% 118% at 50% 46%, rgba(120, 95, 60, 0) 72%, rgba(120, 95, 60, 0.1) 100%);
+}
+
+/* 山腰有一层常驻的淡雾；各缕在附近舒展，淡下去以后再接上。 */
+.home__mountain-mist {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 21% 5% at 78% 27%, #fff2d95e, transparent 100%),
+    radial-gradient(ellipse 24% 6% at 64% 41%, #fff2db57, transparent 100%);
+}
+
+.home__mist-wisp {
+  position: absolute;
+  top: var(--mist-top);
+  left: var(--mist-left);
+  width: var(--mist-width);
+  color: #fff4de;
+  display: block;
+  pointer-events: none;
+  transform: rotate(var(--mist-angle, -5deg));
+}
+.home__mist-wisp svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: var(--mist-opacity);
+  animation:
+    var(--mist-motion) var(--mist-duration) linear var(--mist-delay) infinite,
+    home-mist-presence var(--mist-duration) linear var(--mist-delay) infinite;
+}
+.home__mist-wisp--far {
+  --mist-left: 64%;
+  --mist-top: 23%;
+  --mist-width: 31%;
+  --mist-angle: -7deg;
+  --mist-opacity: .85;
+  --mist-motion: home-mist-follow-ridge;
+  /* Two near-wisp cycles per pass; stagger the fades so the hill never clears. */
+  --mist-duration: 14.4s;
+  --mist-delay: -4.5s;
+  color: #fff7e7;
+}
+.home__mist-wisp--high {
+  --mist-left: 81%;
+  --mist-top: 26%;
+  --mist-width: 15%;
+  --mist-angle: -18deg;
+  --mist-opacity: .81;
+  --mist-motion: home-mist-loosen;
+  --mist-duration: 9s;
+  --mist-delay: -6.3s;
+}
+.home__mist-wisp--valley {
+  --mist-left: 45%;
+  --mist-top: 33%;
+  --mist-width: 31%;
+  --mist-angle: -4deg;
+  --mist-opacity: .83;
+  --mist-motion: home-mist-climb;
+  --mist-duration: 10s;
+  --mist-delay: -4.2s;
+}
+.home__mist-wisp--near {
+  --mist-left: 52%;
+  --mist-top: 35%;
+  --mist-width: 27%;
+  --mist-angle: -9deg;
+  --mist-opacity: .98;
+  --mist-motion: home-mist-sweep;
+  --mist-duration: 7.2s;
+  --mist-delay: -2.3s;
+  color: #fff8e8;
+  /* Keep the moving body legible across the slope and only soften the ends. */
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 81%, transparent 98%);
+}
+.home__mist-wisp--title {
+  --mist-left: 31%;
+  --mist-top: 36%;
+  --mist-width: 106%;
+  --mist-angle: -3deg;
+  --mist-opacity: .82;
+  --mist-motion: home-mist-by-title;
+  --mist-duration: 8.8s;
+  --mist-delay: -2.2s;
+  color: #fff9e9;
+}
+
+/* Reset each silhouette only when transparent, so the rock face stays still. */
+@keyframes home-mist-presence {
+  0%, 100% { opacity: 0; }
+  18% { opacity: calc(var(--mist-opacity) * .86); }
+  43% { opacity: var(--mist-opacity); }
+  71% { opacity: calc(var(--mist-opacity) * .93); }
+}
+@keyframes home-mist-follow-ridge {
+  from { transform: translate(-17%, 10%) scale(.94, .90); }
+  to { transform: translate(12%, 3%) scale(1.06, 1.02); }
+}
+@keyframes home-mist-loosen {
+  0% { transform: translate(22%, 14%) scale(.78, .76); }
+  55% { transform: translate(1%, -7%) scale(1.04, 1); }
+  100% { transform: translate(-25%, -24%) scale(1.18, 1.13); }
+}
+@keyframes home-mist-climb {
+  0% { transform: translate(-22%, 26%) scale(.75, .88); }
+  46% { transform: translate(9%, 6%) scale(.95, 1); }
+  100% { transform: translate(27%, -37%) scale(1.08, .94); }
+}
+@keyframes home-mist-sweep {
+  0% { transform: translate(-31%, 19%) scale(.87, .88); }
+  61% { transform: translate(17%, -13%) scale(1.03, 1.05); }
+  100% { transform: translate(33%, -23%) scale(1.10, .97); }
+}
+@keyframes home-mist-by-title {
+  from { transform: translate(-24%, 9%) scale(.88, .82); }
+  to { transform: translate(28%, -5%) scale(1.05, .92); }
+}
+
+@media (max-width: 700px) {
+  .home__mountain-mist {
+    background:
+      radial-gradient(ellipse 31% 4% at 74% 32%, #fff2d95e, transparent 100%),
+      radial-gradient(ellipse 34% 5% at 46% 42%, #fff2db57, transparent 100%);
+  }
+  .home__mist-wisp--far { --mist-left: 33%; --mist-top: 28%; --mist-width: 56%; }
+  .home__mist-wisp--high { --mist-left: 60%; --mist-top: 31%; --mist-width: 33%; }
+  .home__mist-wisp--valley { --mist-left: 12%; --mist-top: 36%; --mist-width: 62%; }
+  .home__mist-wisp--near { --mist-left: 26%; --mist-top: 39%; --mist-width: 52%; }
+  .home__mist-wisp--title {
+    --mist-left: 30%;
+    --mist-width: min(82%, 100cqw - 106px);
+  }
+}
+
+/* 固定水光保留在卷轴前，点击开卷后淡出。 */
+.home__mist--river {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  mix-blend-mode: screen;
+  opacity: .7;
+  filter: sepia(.35);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 17% 4.6% at 81% 53.5%, #000 29%, transparent 100%);
+  mask-image: radial-gradient(ellipse 17% 4.6% at 81% 53.5%, #000 29%, transparent 100%);
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .home__mist-wisp svg {
+    animation: none;
+    opacity: calc(var(--mist-opacity) * .62);
+  }
+  .home__mist--river { transition: none; }
+}
+
+/* 画幅右缘的竖排题识：手卷题跋的极简引用，不参与信息表达 */
+.home__colophon {
+  position: absolute;
+  right: 26px;
+  bottom: 78px;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  opacity: 0.52;
+}
+
+.home__colophon-text {
+  writing-mode: vertical-rl;
+  font-family: var(--font-serif);
+  font-size: 17px;
+  letter-spacing: 0.42em;
+  color: var(--ink-2);
+}
+
+.home__colophon-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 1px;
+  background: var(--cinnabar);
+  color: #f7f1e2;
+  font-family: var(--font-serif);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0;
+  transform: none;
+  box-shadow: inset 0 0 0 1.5px rgba(247, 241, 226, 0.34);
+}
+
+.home {
+  /* 保持卷轴、合卷水光、文字按各自层级叠放。 */
+  z-index: auto;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: 40px;
+  max-width: 1240px;
+  padding: 16px 56px 30px;
+}
+
+.home__copy {
+  position: relative;
+  z-index: 3;
+  max-width: 560px;
+  color: #302b23;
+}
+
+.home__eyebrow {
+  gap: 14px;
+  margin-bottom: 30px;
+  font-family: var(--font-serif);
+  font-size: 11.5px;
+  letter-spacing: 0.44em;
+  color: var(--ink-3);
+}
+
+.home__eyebrow::before {
+  width: 34px;
+  background: var(--cinnabar);
+  opacity: 0.65;
+}
+
+.home__title {
+  font-size: clamp(46px, 5.4vw, 74px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: 0.2em;
+  text-indent: 0;
+  color: #2e2922;
+}
+
+.home__subtitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-family: var(--font-serif);
+  font-size: clamp(20px, 1.8vw, 26px);
+  letter-spacing: 0.12em;
+  color: #3c3429;
+}
+
+/* 副题旁的小朱印 */
+.home__stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 23px;
+  height: 23px;
+  border-radius: 1px;
+  background: var(--cinnabar);
+  color: #f7f1e2;
+  font-family: var(--font-serif);
+  font-size: 12.5px;
+  line-height: 1;
+  letter-spacing: 0;
+  box-shadow: inset 0 0 0 2px rgba(247, 241, 226, 0.3);
+  transform: none;
+  opacity: 0.94;
+}
+
+.home__lead {
+  margin-top: 40px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: 0.06em;
+  color: #3c3429;
+}
+
+.home__body {
+  max-width: 520px;
+  margin-top: 14px;
+  font-size: clamp(14px, 1.1vw, 16px);
+  line-height: 2;
+  letter-spacing: 0.02em;
+  color: #514738;
+}
+
+.home__cta {
+  margin-top: 36px;
+  padding: 14px 28px;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: #45392b;
+}
+
+.home__cta-arrow {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  color: var(--cinnabar);
+  opacity: 0.85;
+}
+
+.home__a11y {
+  color: var(--ink-4);
+}
+
+.home__stage {
+  --scroll-rod-width: 22px;
+  --scroll-closed-width: 56px;
+  --scroll-open-width: min(510px, 42vw);
+  --scroll-paper-wrap: 6px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 540px;
+}
+
+/* 收卷尺寸固定，展开的纸和两轴以卷轴中线为基准。 */
+.home__stage .scroll-entrance {
+  --scroll-progress: 0;
+  width: calc(var(--scroll-closed-width) + 2 * var(--scroll-rod-width));
+  max-width: none;
+  flex: none;
+
+}
+
+/* 卷轴 ----------------------------------------------------------- */
+
+/* 卷周云气：一缕横雾绕过立轴，取手卷云纹意 */
+.scroll-entrance__glow {
+  left: 50%;
+  top: 50%;
+  width: 340px;
+  height: 150px;
+  background: radial-gradient(closest-side, rgba(248, 244, 233, 0.68), rgba(248, 244, 233, 0));
+  filter: blur(6px);
+}
+
+.scroll-entrance__frame {
+  height: min(600px, 64vh);
+}
+
+/* 立轴落地投影：让卷轴「站」在画纸上 */
+.scroll-entrance__frame::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -26px;
+  z-index: 0;
+  width: 72%;
+  height: 22px;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, rgba(74, 60, 40, 0.28), rgba(74, 60, 40, 0));
+  pointer-events: none;
+}
+
+/* 立轴：外观由 scroll-roller.css 中的立轴图提供，这里只定宽度 */
+.scroll-entrance__rod {
+  width: var(--scroll-rod-width);
+}
+
+
+
+
+
+
+
+
+/* 半开姿态：静止时两杆略分，露出一线纸芯小景 */
+.scroll-entrance__sheet {
+  width: calc(var(--scroll-closed-width) + (var(--scroll-open-width) - var(--scroll-closed-width)) * var(--scroll-progress));
+  height: min(600px, 64vh);
+  flex: none;
+  transition: none;
+  border-top: 1px solid rgba(120, 100, 72, 0.3);
+  border-bottom: 1px solid rgba(120, 100, 72, 0.3);
+  background: #d8c39c;
+  box-shadow:
+    0 14px 34px rgba(51, 47, 41, 0.14),
+    0 2px 6px rgba(51, 47, 41, 0.1);
+}
+
+.scroll-entrance__mount {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: var(--scroll-open-width);
+  transform: translateX(-50%);
+  background: #d8c39c;
+}
+
+.scroll-entrance__mount::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/art/home/scroll-brocade.jpg');
+  background-size: 192px 126px;
+  filter: grayscale(1) sepia(.65);
+  opacity: .36;
+}
+
+.scroll-entrance__mount::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(126, 96, 54, .35);
+  pointer-events: none;
+}
+
+.scroll-entrance__paper {
+  position: absolute;
+  inset-block: clamp(14px, 1.6cqw, 23px);
+  inset-inline: clamp(10px, 1cqw, 15px);
+  width: auto;
+  height: auto;
+  background:
+    linear-gradient(180deg, rgba(176, 151, 107, .13), transparent 12%, transparent 88%, rgba(176, 151, 107, .16)),
+    linear-gradient(90deg, #f5eddc, #f8f2e5 48%, #f0e6d2);
+  box-shadow:
+    0 0 0 1px rgba(130, 103, 65, .4),
+    0 0 0 3px rgba(248, 237, 210, .48),
+    inset 0 0 20px rgba(171, 148, 108, .1);
+}
+
+/* 画心按完整展幅绘制，随卷边逐段显露。 */
+.scroll-entrance__scene,
+.scroll-entrance__content {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  transform: none;
+}
+
+.scroll-entrance__scene {
+  background-image: url('/art/home/scroll-scene.jpg');
+  background-size: cover;
+  background-position: center 58%;
+  opacity: .25;
+  pointer-events: none;
+}
+
+.scroll-entrance__verse {
+  position: absolute;
+  inset-inline: 10%;
+  top: 50%;
+  transform: translateY(-50%);
+  min-height: 2lh;
+  font-family: var(--font-kai);
+  font-size: clamp(16px, 1.55cqw, 24px);
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* 纸面纤维：极淡一层，避免卷面显得像纯色块 */
+.scroll-entrance__grain {
+  position: absolute;
+  inset: 0;
+  background-image: url('/art/common/paper-texture.jpg');
+  background-size: 320px 320px;
+  mix-blend-mode: multiply;
+  opacity: .22;
+  pointer-events: none;
+}
+
+.scroll-entrance__inscription {
+  top: 58px;
+  font-size: 34px;
+  letter-spacing: 0.44em;
+  text-indent: 0.44em;
+  color: var(--ink);
+}
+
+.scroll-entrance__seal {
+  transform: none;
+  right: 38px;
+  bottom: 34px;
+  width: 42px;
+  height: 42px;
+  border-radius: 1px;
+  background: var(--cinnabar);
+  box-shadow:
+    inset 0 0 0 2px rgba(246, 239, 224, 0.55),
+    inset 0 0 0 4px rgba(167, 71, 53, 0.22),
+    0 1px 2px rgba(51, 47, 41, 0.16);
+}
+
+.scroll-entrance__seal i {
+  font-size: 20px;
+}
+
+/* 页脚：直接落在画面上，只留极淡衬底保证可读 */
+.page-foot {
+  max-width: 1240px;
+  padding: 15px 56px 20px;
+  background: linear-gradient(
+    to top,
+    rgba(243, 235, 221, 0.66) 30%,
+    rgba(243, 235, 221, 0) 100%
+  );
+  font-family: var(--font-serif);
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  color: var(--ink-3);
+}
+
+.page-foot__mark {
+  color: var(--ink-3);
+  letter-spacing: 0.24em;
+}
+
+.page-foot__mark::after {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-left: 9px;
+  background: var(--cinnabar);
+  opacity: 0.56;
+  transform: none;
+  vertical-align: middle;
+}
+
+/* 窄屏 ----------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .home {
+    gap: 30px;
+    padding: 12px 40px 26px;
+  }
+
+  .home__colophon {
+    display: none;
+  }
+
+  .home__bg {
+    opacity: 0.88;
+  }
+
+  .home__shade {
+    background:
+      linear-gradient(90deg, rgba(243, 235, 221, 0.97) 0%, rgba(243, 235, 221, 0.9) 42%, rgba(243, 235, 221, 0.32) 68%, rgba(243, 235, 221, 0) 84%);
+  }
+}
+
+/* 窄屏仍保留「左文右卷」的一幅画，不把卷轴排到正文下方。 */
+@media (max-width: 860px) {
+  .home {
+    grid-template-columns: minmax(0, 1fr) clamp(76px, 16vw, 140px);
+    align-items: center;
+    gap: 20px;
+    padding: 28px 24px 36px;
+  }
+
+  .home__copy {
+    min-width: 0;
+    max-width: 560px;
+  }
+
+  .page--home .home__title {
+    font-size: clamp(36px, 7vw, 52px);
+    letter-spacing: 0.08em;
+    text-indent: 0;
+  }
+
+  .home__eyebrow {
+    margin-bottom: 22px;
+  }
+
+  .home__subtitle {
+    flex-wrap: wrap;
+    font-size: clamp(17px, 2.6vw, 21px);
+    gap: 8px;
+  }
+
+  .home__lead {
+    margin-top: 26px;
+    font-size: 16px;
+  }
+
+  .home__cta {
+    max-width: 100%;
+    margin-top: 28px;
+    padding: 12px 16px;
+    letter-spacing: 0.06em;
+  }
+
+  .home__stage {
+    --scroll-rod-width: 18px;
+    --scroll-closed-width: 36px;
+    --scroll-paper-wrap: 4px;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    justify-content: flex-end;
+  }
+
+  .scroll-entrance__frame,
+  .scroll-entrance__sheet {
+    height: clamp(230px, 46svh, 400px);
+  }
+
+  /* 窄幅开卷时将整幅卷面提到题字前。 */
+  .home__stage:has(.scroll-entrance.is-opening) {
+    z-index: 3;
+  }
+
+  .scroll-entrance__glow {
+    display: none;
+  }
+
+  .home__bg {
+    opacity: 0.78;
+  }
+
+  .home__shade {
+    background: linear-gradient(90deg, rgba(243, 235, 221, 0.96) 0%, rgba(243, 235, 221, 0.82) 48%, rgba(243, 235, 221, 0.12) 100%);
+  }
+
+  .page-foot {
+    padding: 14px 24px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .home__stage {
+    --scroll-rod-width: 16px;
+    --scroll-closed-width: 28px;
+  }
+
+  .home {
+    grid-template-columns: minmax(0, 1fr) 64px;
+    gap: 12px;
+    padding: 24px 20px 32px;
+  }
+
+  .home__eyebrow {
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .home__eyebrow::before {
+    width: 20px;
+  }
+
+  .home__body {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+
+  .home__cta {
+    font-size: 12px;
+    padding: 12px;
+  }
+
+  .scroll-entrance__frame,
+  .scroll-entrance__sheet {
+    height: clamp(220px, 38svh, 340px);
+  }
+
+
+  .scroll-entrance__inscription {
+    top: 40px;
+    font-size: 26px;
+  }
+
+  .scroll-entrance__seal {
+    right: 22px;
+    bottom: 24px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .page-foot {
+    padding: 12px 20px 16px;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__bg {
+    animation: none;
+  }
+}

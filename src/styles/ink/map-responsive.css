@@ -1,0 +1,382 @@
+/* 地图属于可探索画布：面板响应窗口，地图总览完整适配，不裁掉图幅。 */
+.view--map {
+  overflow: hidden;
+}
+
+.app {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.app__main {
+  position: relative;
+  min-width: 0;
+  grid-template-columns: clamp(250px, 23vw, 320px) minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.app__rail,
+.app__details,
+.map-stage {
+  min-width: 0;
+  min-height: 0;
+}
+
+.app__details {
+  order: -1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-right: 1px solid var(--line);
+  box-shadow: 5px 0 9px -8px #776043;
+}
+
+.app__details > .panel {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.app__rail[hidden],
+.app__details[hidden] {
+  display: none !important;
+}
+
+.map-stage {
+  background: var(--paper-warm);
+}
+
+.map-toolbar,
+.map-drawer-head,
+.map-drawer-backdrop {
+  display: none;
+}
+
+.timeline {
+  min-width: 0;
+}
+
+.timeline__head {
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .app__main {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .map-toolbar {
+    position: relative;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    padding: 7px 12px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line-soft);
+  }
+
+  .map-toolbar button,
+  .map-drawer-head button {
+    min-height: 40px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    background: var(--paper-light);
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+
+  .map-toolbar button[aria-expanded='true'] {
+    color: var(--cinnabar);
+    border-color: var(--cinnabar);
+  }
+
+  .map-stage {
+    flex: 1;
+    width: 100%;
+  }
+
+  .map-drawer-backdrop {
+    display: block;
+    position: absolute;
+    z-index: 7;
+    inset: 0;
+    width: 100%;
+    background: rgba(43, 36, 26, .2);
+  }
+
+  .app__rail,
+  .app__details {
+    position: absolute;
+    z-index: 8;
+    top: 8px;
+    bottom: 8px;
+    width: min(370px, calc(100% - 24px));
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 8px 30px rgba(51, 47, 41, .2);
+    background: var(--paper);
+    overscroll-behavior: contain;
+  }
+
+  .app__rail {
+    left: 12px;
+    padding: 0 16px 20px;
+    overflow-y: auto;
+  }
+
+  .app__details {
+    right: 12px;
+  }
+
+  .map-drawer-head {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  .app__rail > .map-drawer-head {
+    margin: 0 -16px 14px;
+  }
+
+  .app__details > .panel {
+    border-left: 0;
+  }
+
+  .timeline {
+    padding: 8px 12px 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app .topbar--compact {
+    padding: 8px 12px;
+  }
+
+  .map-toolbar {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .map-toolbar button {
+    padding: 6px 9px;
+    font-size: 11px;
+  }
+
+  .app__rail,
+  .app__details {
+    top: auto;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    width: auto;
+    height: min(82%, 620px);
+  }
+
+  .timeline {
+    padding: 8px 10px max(10px, env(safe-area-inset-bottom));
+  }
+
+  .timeline__head {
+    display: grid;
+    grid-template-columns: 40px minmax(64px, 1fr) auto auto;
+    gap: 5px 8px;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  .timeline__play {
+    width: 38px;
+    height: 38px;
+  }
+
+  .timeline__year-value {
+    font-size: 22px;
+  }
+
+  .timeline__reset,
+  .timeline__jump {
+    min-height: 38px;
+    padding: 6px 8px;
+    font-size: 10.5px;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+
+  .timeline__era {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 11px;
+    line-height: 1.5;
+    min-height: 17px;
+  }
+
+  .timeline__grid {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 0 10px;
+  }
+
+  .timeline__tick:nth-child(even) {
+    display: none;
+  }
+
+  .timeline__tick em {
+    font-size: 9px;
+  }
+
+  .timeline__person-label {
+    font-size: 10px;
+    letter-spacing: .06em;
+  }
+
+  .map-inscription {
+    top: 10px;
+    left: 10px;
+    max-width: calc(100% - 76px);
+  }
+
+  .map-inscription__note {
+    font-size: 9px;
+    letter-spacing: .04em;
+  }
+
+  .map-controls {
+    top: 10px;
+    right: 10px;
+  }
+
+  .map-controls button {
+    min-width: 38px;
+    min-height: 38px;
+  }
+}
+
+@media (max-height: 540px) and (max-width: 1100px) {
+  .timeline__grid {
+    max-height: 64px;
+  }
+
+  .timeline {
+    padding-block: 4px;
+  }
+}
+
+/* 右侧成组工具：与导航方向一致，区分选择工具和视野复位动作。 */
+@media (max-width: 1100px) {
+  .map-toolbar {
+    justify-content: flex-end;
+    padding: 9px 14px;
+    background: linear-gradient(180deg, var(--paper-light), var(--paper));
+  }
+
+  .map-toolbar__group {
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    overflow: hidden;
+    background: rgba(248, 243, 232, .75);
+    box-shadow: 0 2px 5px rgba(66, 49, 29, .04);
+  }
+
+  .map-toolbar .map-toolbar__group button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    margin: 0;
+    padding: 9px 16px;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: 12px;
+    letter-spacing: .06em;
+    white-space: nowrap;
+    transition: background .15s ease, color .15s ease;
+  }
+
+  .map-toolbar__group button + button::before {
+    position: absolute;
+    left: 0;
+    top: 25%;
+    height: 50%;
+    width: 1px;
+    content: '';
+    background: var(--line);
+  }
+
+  .map-toolbar .map-toolbar__group button:hover {
+    background: rgba(200, 185, 157, .16);
+  }
+
+  .map-toolbar .map-toolbar__group button[aria-expanded='true'] {
+    background: rgba(167, 71, 53, .08);
+    color: var(--cinnabar);
+    box-shadow: inset 0 -2px var(--cinnabar);
+  }
+
+  .map-toolbar__group svg {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .map-toolbar__group circle {
+    fill: var(--paper-light);
+  }
+
+  .app__rail {
+    left: auto;
+    right: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .map-toolbar {
+    padding: 7px 10px;
+  }
+
+  .map-toolbar .map-toolbar__group button {
+    gap: 6px;
+    padding: 8px 11px;
+    font-size: 11px;
+    letter-spacing: .02em;
+  }
+
+  .map-toolbar__group svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .app__rail {
+    left: 8px;
+    right: 8px;
+  }
+}
+
+@media (max-width: 350px) {
+  .map-toolbar .map-toolbar__group button {
+    gap: 4px;
+    padding-inline: 8px;
+  }
+}

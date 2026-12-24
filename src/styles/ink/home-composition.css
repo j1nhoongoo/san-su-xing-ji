@@ -1,0 +1,319 @@
+/* 首页画幅：背景与前景使用相同的坐标，窗口变化时保持山河、渔船与卷轴的关系。 */
+.page--home {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+
+.home__canvas {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  flex: none;
+  margin-block: auto;
+  overflow: clip;
+}
+
+@media (min-width: 701px) {
+  .home__canvas .home__bg,
+  .home__canvas .home__mist--river {
+    object-fit: fill;
+    object-position: center;
+  }
+
+  .home__canvas .home__bg {
+    opacity: 1;
+    animation: none;
+  }
+
+  .home__canvas .home__shade {
+    background: linear-gradient(90deg, rgba(243,235,221,.32), rgba(243,235,221,.08) 38%, transparent 58%);
+  }
+
+  .home__canvas .home {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .home__canvas .home__copy {
+    position: absolute;
+    top: 25%;
+    left: 6%;
+    width: 40%;
+    max-width: none;
+    animation: none;
+  }
+
+  .home__canvas .home__eyebrow {
+    margin: 0 0 1cqw;
+    font-size: 1.12cqw;
+    line-height: 1.6;
+    letter-spacing: .2em;
+    gap: 1cqw;
+  }
+
+  .home__canvas .home__eyebrow::before {
+    width: 2.4cqw;
+  }
+
+  .home__canvas .home__title {
+    margin: 0;
+    font-size: 6.3cqw;
+    line-height: 1;
+    letter-spacing: .03em;
+    text-indent: 0;
+    white-space: nowrap;
+  }
+
+  .home__canvas .home__subtitle {
+    margin: .7cqw 0 0;
+    font-size: 1.85cqw;
+    line-height: 1.4;
+    letter-spacing: .09em;
+    gap: 1cqw;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .home__canvas .home__stamp {
+    width: 1.5cqw;
+    height: 1.5cqw;
+    font-size: .85cqw;
+  }
+
+  .home__canvas .home__lead {
+    margin: 3.3cqw 0 0;
+    font-size: 1.5cqw;
+    line-height: 1.4;
+    letter-spacing: .03em;
+    white-space: nowrap;
+  }
+
+  .home__canvas .home__body {
+    max-width: none;
+    width: 100%;
+    margin: .8cqw 0 0;
+    font-size: 1.1cqw;
+    line-height: 1.85;
+    letter-spacing: .02em;
+  }
+
+  .home__canvas .home__cta {
+    margin-top: 3.5cqw;
+    padding: 1.05cqw 2.5cqw;
+    font-size: 1.25cqw;
+    line-height: 1.5;
+    letter-spacing: .1em;
+    gap: 1.4cqw;
+    white-space: nowrap;
+  }
+
+  .home__canvas .home__cta-arrow {
+    font-size: 1.4cqw;
+  }
+
+  .home__canvas .home__a11y {
+    font-size: .75cqw;
+    margin-top: .6cqw;
+  }
+
+  .home__canvas .home__stage {
+    --scroll-rod-width: 1.25cqw;
+    --scroll-closed-width: 4.7cqw;
+    --scroll-open-width: 31cqw;
+    --scroll-paper-wrap: .45cqw;
+    position: absolute;
+    top: 19%;
+    right: 15.2%;
+    width: 7.2%;
+    height: 62%;
+    min-height: 0;
+    max-width: none;
+    margin: 0;
+    animation: none;
+  }
+
+  .home__canvas .scroll-entrance,
+  .home__canvas .scroll-entrance__frame {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+  }
+
+
+  .home__canvas .scroll-entrance__sheet {
+    height: 100%;
+  }
+
+  .home__canvas .scroll-entrance__inscription {
+    top: 4cqw;
+    font-size: 3cqw;
+  }
+
+  .home__canvas .scroll-entrance__seal {
+    right: 2.5cqw;
+    bottom: 2.5cqw;
+    width: 2.5cqw;
+    height: 2.5cqw;
+  }
+
+  .home__canvas .scroll-entrance__seal i {
+    font-size: 1.4cqw;
+  }
+
+  .home__canvas .scroll-entrance__glow {
+    display: none;
+  }
+
+  .home__canvas .topbar {
+    position: absolute;
+    z-index: 10;
+    top: 4%;
+    left: 5.7%;
+    width: 88.6%;
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+  }
+
+  .home__canvas .topbar__name {
+    font-size: 1.75cqw;
+  }
+
+  .home__canvas .topbar__sub {
+    font-size: 1.05cqw;
+  }
+
+  .home__canvas .topbar__seal {
+    width: 2.15cqw;
+    height: 2.15cqw;
+    font-size: 1.4cqw;
+  }
+
+  .home__canvas .topbar__nav {
+    display: flex;
+    gap: 2.4cqw;
+  }
+
+  .home__canvas .topbar__link {
+    font-size: 1.15cqw;
+  }
+
+  .home__canvas .topbar__menu-btn {
+    display: none;
+  }
+
+  .home__canvas .page-foot {
+    position: absolute;
+    z-index: 3;
+    bottom: 3.1%;
+    left: 4.5%;
+    width: 91%;
+    max-width: none;
+    padding: 0;
+    background: none;
+    font-size: .8cqw;
+    letter-spacing: .12em;
+  }
+
+  .home__canvas .home__colophon {
+    display: none;
+  }
+}
+
+/* 手机保留字号与可读性；独立画幅避免强行缩小整张桌面画卷。 */
+@media (max-width: 700px) {
+  .home__canvas {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: auto;
+    min-height: 100svh;
+    margin: 0;
+  }
+
+  .home__canvas .home__bg,
+  .home__canvas .home__mist--river {
+    object-position: 65% center;
+  }
+
+  .home__canvas .home__mist--river {
+    -webkit-mask-image: radial-gradient(ellipse 23% 4.6% at 87% 54%, #000 29%, transparent 100%);
+    mask-image: radial-gradient(ellipse 23% 4.6% at 87% 54%, #000 29%, transparent 100%);
+  }
+
+  .home__canvas .home__stage {
+    --scroll-open-width: calc(100cqw - 52px);
+    /* 右侧留白为正文的 24px 内边距，再加半个合卷宽度。 */
+    --scroll-center-inset: calc(24px + var(--scroll-rod-width) + var(--scroll-closed-width) / 2);
+  }
+
+  /* 两轴仍向外打开，卷面中线渐移到屏幕中央，为右轴留出空间。 */
+  .home__canvas .scroll-entrance.is-opening {
+    transform: translateX(calc((var(--scroll-center-inset) - 50cqw) * var(--scroll-progress)));
+  }
+}
+
+@media (max-width: 560px) {
+  .home__canvas .home__stage {
+    --scroll-center-inset: calc(20px + var(--scroll-rod-width) + var(--scroll-closed-width) / 2);
+  }
+}
+
+/* 参考图题字：透明图片作为视觉标题，真实文字保留给辅助阅读。 */
+.home__title-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.home__title-art {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4.4;
+  overflow: hidden;
+}
+
+.home__title-art img {
+  opacity: 0.90;
+  position: absolute;
+  left: -5%;
+  top: -29%;
+  display: block;
+  width: 110%;
+  max-width: none;
+  height: auto;
+}
+
+@media (min-width: 701px) {
+  .home__canvas .home__title {
+    position: relative;
+    width: 24cqw;
+    height: 6.3cqw;
+  }
+}
+
+@media (max-width: 700px) {
+  .home__canvas .home__title {
+    position: relative;
+    width: min(100%, 260px);
+  }
+}
+
+/* 首页眉题仅保留文字。 */
+.home__canvas .home__eyebrow::before {
+  display: none;
+}

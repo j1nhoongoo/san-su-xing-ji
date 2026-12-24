@@ -1,0 +1,124 @@
+/* 演示秋鸿楷 · SlideFont / 叶运鹏字稿，SIL OFL 1.1。
+   来源：https://github.com/maoken-fonts/slidefont
+   仅打包首页标题四字，避免加载整套约 10 MB 字库；许可随字体保存在 public/fonts/slideqiuhong。 */
+@font-face {
+  font-family: 'Sansu Qiuhong Title';
+  src: url('/fonts/slideqiuhong/title.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+4E09, U+82CF, U+884C, U+8FF9;
+}
+
+/* ==================================================================
+   全站字体分层（本文件最后加载，专管字体族归属）
+   书法标题：马善政毛笔楷书（SIL OFL 1.1）
+   文楷：霞鹜文楷（SIL OFL 1.1）——副题、引导语、人名、作品题、地图地名
+   正文/导航/按钮：思源宋体（SIL OFL 1.1）——经 --font-serif 全局生效
+   ================================================================== */
+
+/* 站名：全站统一使用首页标题字图，文字保留给读屏与复制，视觉上透明。
+   宽高按 em 计，随各页面字号缩放；地图页另有固定像素尺寸。 */
+.topbar__name {
+  display: block;
+  width: 4.6em;
+  height: 1.55em;
+  overflow: hidden;
+  color: transparent;
+  white-space: nowrap;
+  background: url('/art/title/sansu-reference-cutout-v1.png') left center / contain no-repeat;
+  opacity: .9;
+}
+
+/* 题签与副题：文楷，单字重 */
+.home__subtitle,
+.scroll-entrance__inscription,
+.map-inscription__title {
+  font-family: var(--font-kai);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+/* 人名、地名大字：宋体略加粗，端正清楚 */
+.about__title,
+.panel__title {
+  font-family: var(--font-song);
+  font-weight: 600;
+}
+
+/* 主标题：演示秋鸿楷，使用原生正楷笔画，不做模拟加粗。 */
+.home__title {
+  font-family: 'Sansu Qiuhong Title', 'Kaiti SC', 'STKaiti', var(--font-kai);
+  font-weight: 400;
+  font-synthesis: none;
+  font-size: clamp(52px, 6vw, 82px);
+  letter-spacing: 0.08em;
+}
+
+.about__title {
+  font-size: 44px;
+}
+
+.panel__title {
+  font-size: 23px;
+  letter-spacing: 0.1em;
+}
+
+.scroll-entrance__inscription {
+  font-size: 40px;
+  letter-spacing: 0.34em;
+}
+
+/* 文楷层：副题、眉题、引导语、人物名、作品题、诗词正文、地图地名、关于页章节题 */
+.home__eyebrow,
+.home__subtitle,
+.home__lead,
+.topbar__sub,
+.filter__name,
+.person-row__name,
+.stage__name,
+.overview-list__name,
+.placard-years__name,
+.work__title,
+.work__text,
+.work-jump__title,
+.legend__routes li,
+.about__section h2,
+.about__person-name {
+  font-family: var(--font-kai);
+}
+
+/* 地图地名：文楷取传统舆图题字气质，笔画清晰保证可读 */
+.place__label {
+  font-family: var(--font-kai);
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+}
+
+/* 文楷无粗体，选中态以墨色加深区分 */
+.filter__item.is-active .filter__name {
+  font-weight: 400;
+}
+
+/* 字距收敛：文楷保持自然字距，不再用超大 letter-spacing 撑古风 */
+.home__eyebrow {
+  letter-spacing: 0.2em;
+}
+
+.home__subtitle {
+  letter-spacing: 0.12em;
+}
+
+.home__lead {
+  letter-spacing: 0.03em;
+}
+
+.topbar__sub {
+  letter-spacing: 0.1em;
+}
+
+/* 诗词正文用文楷时行距略收，保持长文可读 */
+.work__text {
+  letter-spacing: 0.01em;
+  line-height: 1.85;
+}
