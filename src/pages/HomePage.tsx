@@ -2,6 +2,7 @@ import { useState } from 'react';
 import HomeMist from '../components/HomeMist';
 import Navigation from '../components/Navigation';
 import ScrollEntrance from '../components/ScrollEntrance';
+import { asset } from '../utils/asset';
 
 interface Props {
   /** 展开动画结束后进入地图 */
@@ -36,7 +37,7 @@ export default function HomePage({ onEnter }: Props) {
     <div className="page page--home">
       <div className={`home__canvas${opening ? ' is-opening' : ''}`}>
       {/* z0 底层：满出血浅绛山水，河脉自远山谷口蜿蜒至卷轴一带（河水已含于画中） */}
-      <img className="home__bg" src="/art/home/landscape-bg-v3.jpg" alt="" aria-hidden="true" />
+      <img className="home__bg" src={asset('/art/home/landscape-bg-v3.jpg')} alt="" aria-hidden="true" />
       <div className="home__grain" aria-hidden="true" />
       <div className="home__shade" aria-hidden="true" />
       <div className="home__mountain-mist" aria-hidden="true">
@@ -61,7 +62,7 @@ export default function HomePage({ onEnter }: Props) {
             <span className="home__title-text">三苏行迹</span>
             <HomeMist className="home__mist-wisp--title" shape="title" />
             <span className="home__title-art" aria-hidden="true">
-              <img src="/art/title/sansu-reference-cutout-v1.png" width="2172" height="724" alt="" />
+              <img src={asset('/art/title/sansu-reference-cutout-v1.png')} width="2172" height="724" alt="" />
             </span>
           </h1>
           <p className="home__subtitle">
@@ -92,7 +93,7 @@ export default function HomePage({ onEnter }: Props) {
       </main>
 
       {/* 合卷时仅保留卷轴前的窄水光，展开时淡出。 */}
-      <img className="home__mist--river" src="/art/home/mist-over.jpg" alt="" aria-hidden="true" />
+      <img className="home__mist--river" src={asset('/art/home/mist-over.jpg')} alt="" aria-hidden="true" />
 
       <footer className="page-foot">
         <span>三苏行迹 · 北宋历史地图数字展览</span>

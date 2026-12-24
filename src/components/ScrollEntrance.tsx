@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import SealSu from './seal/SealSu';
+import { asset } from '../utils/asset';
 
 const UNROLL_MS = 3000;
 const VERSE = ['人生到处知何似', '应似飞鸿踏雪泥', '泥上偶然留指爪', '鸿飞那复计东西'];
@@ -25,7 +26,7 @@ function smooth(t: number) {
 function ScrollRod({ side }: { side: 'left' | 'right' }) {
   return (
     <div className={`scroll-entrance__rod scroll-entrance__rod--${side}`}>
-      <img className="scroll-entrance__roller" src="/art/home/scroll-roller-v1.png" alt="" draggable={false} />
+      <img className="scroll-entrance__roller" src={asset('/art/home/scroll-roller-v1.png')} alt="" draggable={false} />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import type { GeoCoords } from '../types';
 import { MAP_HEIGHT, MAP_MERCATOR, MAP_WIDTH, projectArea, projectMultiArea, projectMercator } from '../utils/projection';
 import { SINICA_BOUNDS, LOCAL_BOUNDS, SINICA_TILE_URL, tileCoverage } from './sinicaCoverage';
 import type { ViewBox } from './useMapViewport';
+import { asset } from '../utils/asset';
 
 /**
  * 北宋历史底图（栅格瓦片）
@@ -28,8 +29,9 @@ const MAX_LEVEL = 8;
 /** CCTS 瓦片固定边长 */
 const TILE_PX = 256;
 
-/** 离线拼合图路径。vite 未设 base（默认 /），故直接取根绝对路径 */
-const MOSAIC_URL = '/sinica/mosaic';
+/** 离线拼合图路径；使用 asset 拼接部署 base，兼容 GitHub Pages 子路径 */
+const MOSAIC_URL = asset('/sinica/mosaic');
+const SINICA_LOCAL_PREFIX = asset('/sinica/');
 // 原图保留，沿海拼合块使用去掉岸线外侧套色的同尺寸副本。
 const coastalTiles = new Set(['6/0_0','7/0_0','7/0_1','7/1_0','8/1_0','8/1_1','8/2_0','8/2_1']);
 
@@ -151,7 +153,7 @@ export default function SinicaBasemap({ viewBox, pxPerUnit, visible }: Props) {
         const key = `${z}/${ci}_${cj}`;
         out.push({
           key,
-          href: coastalTiles.has(key) ? `/sinica/fine-coast/${key}.png?v=3` : `${MOSAIC_URL}/${key}.png`,
+          href: coastalTiles.has(key) ? asset(`/sinica/fine-coast/${key}.png?v=3`) : `${MOSAIC_URL}/${key}.png`,
           x: tl.x,
           y: tl.y,
           w: br.x - tl.x,
@@ -207,7 +209,7 @@ export default function SinicaBasemap({ viewBox, pxPerUnit, visible }: Props) {
             fill="none" stroke="#fff6de" strokeWidth=".48" opacity=".23" />
         </pattern>
         <pattern id="sinica-grain" width="740" height="740" patternUnits="userSpaceOnUse">
-          <image id="sinica-fiber" href="/art/common/paper-texture-heavy.jpg"
+          <image id="sinica-fiber" href={asset('/art/common/paper-texture-heavy.jpg')}
             width="370" height="370" preserveAspectRatio="none" />
           <use href="#sinica-fiber" transform="translate(740 0) scale(-1 1)" />
           <use href="#sinica-fiber" transform="translate(0 740) scale(1 -1)" />
@@ -221,7 +223,7 @@ export default function SinicaBasemap({ viewBox, pxPerUnit, visible }: Props) {
         {tiles.map((t) => (
           <image
             key={t.key}
-            onLoad={t.href.startsWith('/sinica/') ? () => markLoaded(t.key) : undefined}
+            onLoad={t.href.startsWith(SINICA_LOCAL_PREFIX) ? () => markLoaded(t.key) : undefined}
             href={t.href}
             xlinkHref={t.href}
             x={t.x}

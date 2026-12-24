@@ -1,4 +1,5 @@
 import type { PersonId } from '../types';
+import { asset } from '../utils/asset';
 
 /**
  * 人物画像 —— **AI 生成的示意性肖像，不是三苏的历史画像**
@@ -14,9 +15,9 @@ import type { PersonId } from '../types';
  * 三人画像均已生成，风格统一。
  */
 export const PORTRAITS: Partial<Record<PersonId, string>> = {
-  'su-xun': '/portraits/su-xun.jpg',
-  'su-shi': '/portraits/su-shi.jpg',
-  'su-zhe': '/portraits/su-zhe.jpg',
+  'su-xun': asset('/portraits/su-xun.jpg'),
+  'su-shi': asset('/portraits/su-shi.jpg'),
+  'su-zhe': asset('/portraits/su-zhe.jpg'),
 };
 
 /** 取人物的头像图；无画像时返回 undefined，由调用方回落到示意剪影 */
